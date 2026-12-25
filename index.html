@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d34">
+  <title>Lead Intelligence | Tattva AI OS</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Tattva AI OS home">
+        <span class="brand-mark">t.</span>
+        <span class="brand-name">TATTVA <small>AI OS</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-item" data-view="leads"><span class="nav-icon">⌕</span>Lead pipeline <span class="nav-count" id="nav-lead-count">0</span></button>
+        <button class="nav-item" data-view="automation"><span class="nav-icon">◷</span>Discovery setup</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="agent-card">
+          <div class="agent-card-top"><span class="pulse-dot"></span><span>AGENT 02</span><span class="agent-version">ACTIVE</span></div>
+          <strong>Lead Intelligence</strong>
+          <p>Public-source discovery<br>with evidence-led scoring.</p>
+        </div>
+        <div class="sidebar-foot"><span class="status-light"></span><span id="system-status">Checking system</span><span class="version">v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Tattva AI OS</span><span class="crumb-sep">/</span><strong>Lead Intelligence</strong></div>
+        <div class="topbar-actions">
+          <div class="provider-pill" id="provider-pill"><span class="provider-dot"></span><span id="provider-label">Checking providers</span></div>
+          <button class="avatar" title="Workspace account" aria-label="Workspace account">A</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span>AGENT 02 <span class="eyebrow-muted">/ LEAD GENERATION</span></div>
+            <h1>Lead intelligence<span class="heading-period">.</span></h1>
+            <p class="page-subtitle">Find the businesses ready for their next digital move.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button button-quiet" id="export-button" title="Export leads to CSV"><span class="button-icon">↓</span> Export CSV</button>
+            <button class="button button-primary" id="discover-button"><span class="button-icon">✳</span> Discover leads</button>
+          </div>
+        </div>
+
+        <div class="credential-notice hidden" id="credential-notice">
+          <span class="notice-symbol">!</span>
+          <div><strong>Search provider not connected</strong><p>Add <code>BRAVE_SEARCH_API_KEY</code> to the server environment to enable live discovery. No sample leads are generated.</p></div>
+          <button class="text-button" data-view="automation">Configure <span>→</span></button>
+        </div>
+
+        <div class="metric-grid" id="metrics">
+          <article class="metric metric-total"><div class="metric-top"><span>Total discovered</span><span class="metric-glyph">◎</span></div><div class="metric-value" id="metric-total">—</div><div class="metric-foot">All-time verified records</div></article>
+          <article class="metric metric-hot"><div class="metric-top"><span>Hot leads</span><span class="metric-glyph">↗</span></div><div class="metric-value" id="metric-hot">—</div><div class="metric-foot"><span class="mini-dot hot-dot"></span>Score 70 and above</div></article>
+          <article class="metric metric-warm"><div class="metric-top"><span>Warm leads</span><span class="metric-glyph">◌</span></div><div class="metric-value" id="metric-warm">—</div><div class="metric-foot"><span class="mini-dot warm-dot"></span>Score 40 to 69</div></article>
+          <article class="metric metric-cold"><div class="metric-top"><span>Cold leads</span><span class="metric-glyph">⌁</span></div><div class="metric-value" id="metric-cold">—</div><div class="metric-foot"><span class="mini-dot cold-dot"></span>Score below 40</div></article>
+        </div>
+
+        <div class="overview-grid">
+          <section class="panel distribution-panel">
+            <div class="panel-heading"><div><div class="section-kicker">LANDSCAPE</div><h2>Where opportunity sits</h2></div><span class="panel-index">01</span></div>
+            <div class="distribution-columns">
+              <div><div class="chart-label">BY INDUSTRY</div><div id="industry-chart" class="bar-list"><div class="empty-state compact">No discovered leads yet.</div></div></div>
+              <div><div class="chart-label">BY COUNTRY</div><div id="country-chart" class="bar-list"><div class="empty-state compact">No discovered leads yet.</div></div></div>
+            </div>
+          </section>
+          <section class="panel pulse-panel">
+            <div class="panel-heading"><div><div class="section-kicker">DISCOVERY PULSE</div><h2>Agent readiness</h2></div><span class="pulse-ring">✳</span></div>
+            <div class="pulse-main"><span class="pulse-large-dot"></span><div><strong id="pulse-title">Ready when you are</strong><p id="pulse-description">Set your market, then start a discovery run.</p></div></div>
+            <div class="pulse-divider"></div>
+            <div class="pulse-foot"><span>LAST DISCOVERY</span><strong id="last-discovery">Not run yet</strong></div>
+            <button class="inline-link" data-view="automation">Review agent settings <span>→</span></button>
+          </section>
+        </div>
+
+        <section class="panel recent-panel">
+          <div class="panel-heading"><div><div class="section-kicker">THE LATEST</div><h2>Recently discovered</h2></div><button class="inline-link" data-view="leads">View pipeline <span>→</span></button></div>
+          <div class="table-wrap"><table class="recent-table"><thead><tr><th>COMPANY</th><th>INDUSTRY</th><th>LOCATION</th><th>QUALIFICATION</th><th>DISCOVERED</th><th></th></tr></thead><tbody id="recent-body"></tbody></table></div>
+          <div class="empty-state" id="recent-empty">Your next opportunity starts with a discovery run.</div>
+        </section>
+        <footer class="page-foot"><span>Public search-result data only. Verify information before outreach.</span><span>TATTVA AI OS <b>·</b> AGENT 02</span></footer>
+      </section>
+
+      <section class="view" id="view-leads">
+        <div class="page-heading compact-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span>YOUR WORKSPACE <span class="eyebrow-muted">/ PIPELINE</span></div><h1>Lead pipeline<span class="heading-period">.</span></h1><p class="page-subtitle">Review evidence, qualify fit, and track every conversation.</p></div>
+          <div class="heading-actions"><button class="button button-quiet" id="pipeline-export"><span class="button-icon">↓</span> Export CSV</button><button class="button button-primary" id="pipeline-discover"><span class="button-icon">✳</span> Discover leads</button></div>
+        </div>
+        <section class="panel pipeline-panel">
+          <div class="pipeline-toolbar">
+            <label class="search-box"><span>⌕</span><input id="lead-search" type="search" placeholder="Search companies, industries..." autocomplete="off"><kbd>/</kbd></label>
+            <div class="filter-group">
+              <select id="filter-classification" aria-label="Filter by qualification"><option value="">All qualification</option><option>Hot Lead</option><option>Warm Lead</option><option>Cold Lead</option></select>
+              <select id="filter-industry" aria-label="Filter by industry"><option value="">All industries</option></select>
+              <select id="filter-country" aria-label="Filter by country"><option value="">All countries</option></select>
+              <select id="filter-status" aria-label="Filter by pipeline status"><option value="">All statuses</option><option>New</option><option>Contacted</option><option>Qualified</option><option>Proposal</option><option>Won</option><option>Lost</option></select>
+            </div>
+          </div>
+          <div class="table-wrap"><table class="pipeline-table"><thead><tr><th><button class="sort-button" data-sort="company_name">COMPANY <span>↕</span></button></th><th>INDUSTRY</th><th>LOCATION</th><th><button class="sort-button" data-sort="score">FIT SCORE <span>↕</span></button></th><th>PIPELINE STATUS</th><th><button class="sort-button" data-sort="discovered_at">DISCOVERED <span>↕</span></button></th><th></th></tr></thead><tbody id="leads-body"></tbody></table></div>
+          <div class="empty-state hidden" id="leads-empty">No matching leads. Adjust your filters or run discovery.</div>
+          <div class="table-footer"><span id="result-count">0 leads</span><div class="pagination"><button id="page-prev" aria-label="Previous page" title="Previous page">←</button><span id="page-label">1 / 1</span><button id="page-next" aria-label="Next page" title="Next page">→</button></div></div>
+        </section>
+        <footer class="page-foot"><span>Lead classifications summarize available public evidence, not guaranteed buying intent.</span><span>TATTVA AI OS <b>·</b> AGENT 02</span></footer>
+      </section>
+
+      <section class="view" id="view-automation">
+        <div class="page-heading compact-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span>AGENT CONTROL <span class="eyebrow-muted">/ CONFIGURATION</span></div><h1>Discovery setup<span class="heading-period">.</span></h1><p class="page-subtitle">Choose the markets and signals your agent should look for.</p></div>
+          <div class="heading-actions"><button class="button button-primary" id="settings-save"><span class="button-icon">✓</span> Save settings</button></div>
+        </div>
+        <div class="settings-layout">
+          <div class="settings-main">
+            <section class="panel settings-panel"><div class="settings-heading"><span class="settings-step">01</span><div><h2>Target markets</h2><p>Enter one or more regions and industries.</p></div></div>
+              <label class="field-label" for="target-countries">COUNTRIES</label><input class="text-input" id="target-countries" placeholder="United States, Canada, United Kingdom">
+              <label class="field-label" for="target-industries">INDUSTRIES</label><input class="text-input" id="target-industries" placeholder="Technology, Healthcare, Professional services">
+              <div class="field-note">Separate entries with commas. Search results are not assumed to be located in the target market without supporting evidence.</div>
+            </section>
+            <section class="panel settings-panel"><div class="settings-heading"><span class="settings-step">02</span><div><h2>Company profile</h2><p>Focus searches on organizations at the right stage.</p></div></div>
+              <div class="field-label">COMPANY SIZE</div><div class="choice-grid" id="size-choices"></div>
+            </section>
+            <section class="panel settings-panel"><div class="settings-heading"><span class="settings-step">03</span><div><h2>Services to promote</h2><p>These signals guide search queries and fit scoring.</p></div></div>
+              <div class="choice-grid service-grid" id="service-choices"></div>
+            </section>
+          </div>
+          <aside class="settings-side">
+            <section class="panel settings-panel run-settings"><div class="section-kicker">RUN CONTROL</div><h2>Discovery cadence</h2>
+              <label class="field-label" for="lead-limit">LEADS PER RUN</label><div class="number-field"><input id="lead-limit" type="number" min="1" max="100" value="10"><span>max 100</span></div>
+              <label class="field-label" for="frequency">SCHEDULE</label><select class="text-input" id="frequency"><option>Manual only</option><option>Hourly</option><option>Daily</option><option>Weekly</option></select>
+              <button class="button button-primary full-button" id="run-now"><span class="button-icon">✳</span> Run discovery now</button>
+              <div class="field-note">Scheduled runs execute while this server is running and use the configured search API quota.</div>
+            </section>
+            <section class="provider-card"><div class="provider-card-head"><span class="pulse-dot"></span> PROVIDER CONNECTIONS</div><div class="provider-row"><div><strong>Brave Search</strong><span>Public web search results</span></div><span class="connection-state" id="search-state">Checking</span></div><div class="provider-row"><div><strong>OpenAI</strong><span>Optional AI qualification</span></div><span class="connection-state" id="ai-state">Checking</span></div><div class="provider-foot">Keys stay on the server and are never sent to the browser. Rule-based scoring is used when AI is not configured.</div></section>
+          </aside>
+        </div>
+        <footer class="page-foot"><span>Only permitted API sources are queried. Candidate websites are never crawled.</span><span>TATTVA AI OS <b>·</b> AGENT 02</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="drawer-backdrop hidden" id="drawer-backdrop"></div>
+  <aside class="lead-drawer" id="lead-drawer" aria-label="Lead details" aria-hidden="true">
+    <div class="drawer-head"><div><div class="section-kicker">LEAD RECORD</div><div class="drawer-company" id="drawer-title">Company details</div></div><button class="icon-button" id="drawer-close" title="Close details" aria-label="Close details">×</button></div>
+    <div class="drawer-content"><form id="lead-form">
+      <input type="hidden" name="id">
+      <div class="drawer-score"><div><span class="section-kicker">FIT SCORE</span><strong id="drawer-score-value">—</strong></div><span id="drawer-classification" class="badge">—</span></div>
+      <p class="score-explanation" id="drawer-score-explanation">—</p>
+      <div class="form-grid">
+        <label class="form-field span-two"><span>Company name</span><input name="company_name" required></label>
+        <label class="form-field"><span>Industry</span><input name="industry"></label><label class="form-field"><span>Country</span><input name="country"></label>
+        <label class="form-field"><span>City</span><input name="city"></label><label class="form-field"><span>Pipeline status</span><select name="status"><option>New</option><option>Contacted</option><option>Qualified</option><option>Proposal</option><option>Won</option><option>Lost</option></select></label>
+        <label class="form-field span-two"><span>Official website</span><input name="website" type="text" placeholder="Not Found"></label>
+        <label class="form-field"><span>Business email</span><input name="email" type="text"></label><label class="form-field"><span>Contact number</span><input name="phone" type="text"></label>
+        <label class="form-field span-two"><span>LinkedIn company profile</span><input name="linkedin" type="text"></label>
+        <label class="form-field span-two"><span>Company description</span><textarea name="description" rows="3"></textarea></label>
+        <label class="form-field span-two"><span>Potential requirements <small>comma separated</small></span><input name="requirements"></label>
+        <label class="form-field span-two"><span>Why this may be a fit</span><textarea name="reason" rows="3"></textarea></label>
+        <label class="form-field span-two"><span>Source URL</span><a class="source-link" id="source-link" href="#" target="_blank" rel="noopener noreferrer">Open source result ↗</a></label>
+      </div>
+      <div class="drawer-actions"><button class="button button-danger-quiet" type="button" id="lead-delete">Delete</button><button class="button button-primary" type="submit"><span class="button-icon">✓</span> Save changes</button></div>
+      <div class="drawer-meta" id="drawer-meta"></div>
+    </form></div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
